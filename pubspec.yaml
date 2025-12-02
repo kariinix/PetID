@@ -1,0 +1,67 @@
+name: program
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  tflite_flutter: ^0.12.1
+
+  image_picker: ^1.2.1
+
+  image: ^3.3.0
+
+  cupertino_icons: ^1.0.8
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  firebase_storage: ^13.0.4
+  url_launcher: ^6.3.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/pawenta_efficientnetb0_other.tflite
+    - assets/pawenta_labels.txt
+    - assets/images/pet.png
+    - assets/images/pets.png
+
+  fonts:
+    - family: RubikBubbles
+      fonts:
+        - asset: assets/fonts/RubikBubbles-Regular.ttf
+
+    - family: ShantellSans
+      fonts:
+        - asset: assets/fonts/ShantellSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ShantellSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ShantellSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ShantellSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ShantellSans-ExtraBold.ttf
+          weight: 800
+
+    - family: Play
+      fonts:
+        - asset: assets/fonts/Play-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Play-Bold.ttf
+          weight: 700
