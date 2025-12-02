@@ -1,8 +1,6 @@
 const fs = require('fs');
 const admin = require('firebase-admin');
 
-// 1. Перевір, що шлях до ключа правильний
-// якщо файл лежить поряд зі скриптом і називається serviceAccountKey.json – все ок
 const serviceAccount = require('./serviceAccountKey.json');
 
 admin.initializeApp({
@@ -12,7 +10,7 @@ admin.initializeApp({
 const db = admin.firestore();
 
 async function seedBreeds() {
-  // 2. breeds.json – ваш файл із породами (той, що ми тільки що зробили)
+
   const raw = fs.readFileSync('./breeds.json', 'utf-8');
   const breeds = JSON.parse(raw);
 
@@ -20,14 +18,14 @@ async function seedBreeds() {
   const breedsCol = db.collection('breeds');
 
   breeds.forEach((b) => {
-    const docRef = breedsCol.doc(b.id); // id з JSON → id документа
+    const docRef = breedsCol.doc(b.id); 
     batch.set(docRef, {
       type: b.type,
       nameUa: b.nameUa,
       modelLabel: b.modelLabel,
       order: b.order,
       descriptionUa: b.descriptionUa,
-      // 🔹 ДОДАЛИ
+
       descriptionFullUa: b.descriptionFullUa,
       imageUrl: b.imageUrl,
       externalUrl: b.externalUrl
